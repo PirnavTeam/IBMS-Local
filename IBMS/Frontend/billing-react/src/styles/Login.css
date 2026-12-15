@@ -1,0 +1,992 @@
+/* ==========================================================
+   invoice.billing Modern Split-Screen Login Styles
+   Fixed-to-screen layout (No scrolling up/down)
+   Matching media_1788437091898.png
+   ========================================================== */
+
+.billing-auth-login-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background-color: #FDFAF6;
+  font-family: inherit;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+/* --- Top Right Floating Home Button --- */
+.billing-auth-home-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  line-height: 1.75;
+  position: absolute !important;
+  top: clamp(6px, 1vh, 10px) !important;
+  right: clamp(16px, 2.5vw, 28px) !important;
+  z-index: 30 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #2D211C !important;
+  border: 1px solid #E7D8CB !important;
+  border-radius: 99px !important;
+  padding: 5px 16px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  box-shadow: 0 4px 12px rgba(45, 33, 28, 0.05) !important;
+  backdrop-filter: blur(8px) !important;
+  transition: all 0.2s ease !important;
+}
+
+.billing-auth-home-btn:hover {
+  background: #ffffff !important;
+  color: #9A4F2F !important;
+  border-color: #9A4F2F !important;
+  box-shadow: 0 6px 16px rgba(154, 79, 47, 0.15) !important;
+  transform: translateY(-1px);
+}
+
+/* --- Left Hero Panel --- */
+.billing-auth-hero-side {
+  flex: 1.05;
+  height: 100vh;
+  max-height: 100vh;
+  background: linear-gradient(145deg, rgba(35, 24, 20, 0.96) 0%, rgba(45, 33, 28, 0.94) 100%),
+              url('../assets/login_office_bg.jpg') center/cover no-repeat;
+  padding: clamp(14px, 2.4vh, 38px) clamp(24px, 3.6vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(8px, 1.4vh, 18px);
+  color: #ffffff;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  box-sizing: border-box;
+}
+
+.billing-auth-hero-side::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(223, 162, 75, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.billing-auth-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.billing-auth-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.billing-auth-brand-text {
+  font-size: clamp(.85rem, 1.3vw, 1.05rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.billing-auth-secure-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #DFA24B;
+  text-transform: uppercase;
+}
+
+.billing-auth-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: auto 0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.billing-auth-hero-footer:empty {
+  display: none;
+}
+
+.billing-auth-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #DFA24B;
+  text-transform: uppercase;
+  margin-bottom: clamp(4px, 0.9vh, 12px);
+  display: block;
+}
+
+.billing-auth-hero-heading {
+  font-size: clamp(1.55rem, min(2.8vw, 4.3vh), 2.95rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  margin: 0 0 clamp(6px, 1vh, 14px) 0;
+}
+
+.billing-auth-story-accent {
+  font-style: italic;
+  font-family: Georgia, 'Playfair Display', serif;
+  color: #DFA24B;
+  font-weight: 700;
+}
+
+.billing-auth-hero-sub {
+  font-size: clamp(0.8rem, min(1.02vw, 1.7vh), 0.96rem);
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 clamp(10px, 1.6vh, 22px) 0;
+  max-width: 460px;
+}
+
+/* Floating Invoice Card Mockup */
+.billing-auth-inv-card {
+  width: 100%;
+  background: rgba(18, 14, 12, 0.90);
+  border: 1px solid rgba(231, 216, 203, 0.16);
+  border-radius: 16px;
+  padding: clamp(10px, 1.5vh, 18px) clamp(14px, 2vw, 22px);
+  max-width: 420px;
+  box-sizing: border-box;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.billing-auth-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(6px, 1.1vh, 12px);
+}
+
+.billing-auth-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.billing-auth-card-inv-id {
+  font-family: monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+}
+
+.billing-auth-card-inv-meta {
+  display: grid;
+  gap: 2px;
+  justify-items: end;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.64rem;
+}
+
+.billing-auth-card-parties {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(6px, 1vh, 9px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.billing-auth-card-parties > div,
+.billing-auth-card-item > span:first-child {
+  display: grid;
+  gap: 2px;
+}
+
+.billing-auth-card-label,
+.billing-auth-card-item-head {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.billing-auth-card-parties strong,
+.billing-auth-card-item strong {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.72rem;
+}
+
+.billing-auth-card-parties > div > span:last-child,
+.billing-auth-card-item small {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.63rem;
+}
+
+.billing-auth-card-paid {
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.billing-auth-card-items { padding: clamp(2px, 0.5vh, 5px) 0; }
+
+.billing-auth-card-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(3px, 0.55vh, 6px) 0;
+}
+
+.billing-auth-card-item-head { padding-bottom: 2px; }
+
+.billing-auth-card-totals {
+  display: grid;
+  gap: clamp(2px, 0.45vh, 4px);
+  padding: clamp(5px, 0.85vh, 8px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.67rem;
+}
+
+.billing-auth-card-totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.billing-auth-card-totals > div span:last-child { color: rgba(255, 255, 255, 0.82); }
+.billing-auth-card-totals .billing-auth-card-due-date {
+  margin-top: 2px;
+  padding-top: clamp(3px, 0.6vh, 6px);
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.billing-auth-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: clamp(6px, 1vh, 12px);
+}
+
+.billing-auth-card-due-lbl {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.55);
+  display: block;
+  font-weight: 500;
+}
+
+.billing-auth-card-due-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.billing-auth-card-small-note {
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.6rem;
+}
+
+.billing-auth-card-amt-group {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.billing-auth-card-small-note {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.6rem;
+}
+
+.billing-auth-card-amount {
+  font-family: monospace;
+  font-size: clamp(1rem, 1.9vh, 1.18rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.billing-auth-card-status-pill {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #22c55e;
+  margin-top: 1px;
+}
+
+/* --- Right Form Panel --- */
+.billing-auth-form-side {
+  flex: 1;
+  height: 100vh;
+  max-height: 100vh;
+  background: linear-gradient(180deg, rgba(253, 250, 246, 0.88) 0%, rgba(245, 236, 227, 0.92) 100%),
+              url('../assets/login_office_bg.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vh, 32px) clamp(20px, 3vw, 40px);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.billing-auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 253, 250, 0.97);
+  border: 1.5px solid #E7D8CB;
+  border-radius: 20px;
+  padding: clamp(24px, 3.6vh, 34px) clamp(24px, 3vw, 34px);
+  box-shadow: 0 16px 40px -10px rgba(45, 33, 28, 0.12), 0 6px 14px -3px rgba(45, 33, 28, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  z-index: 5;
+  box-sizing: border-box;
+}
+
+.billing-auth-card-badge {
+  width: 34px;
+  height: 34px;
+  background: #F5ECE3;
+  border: 1px solid #E7D8CB;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(10px, 1.6vh, 16px);
+}
+
+.billing-auth-form-title {
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem) !important;
+  font-weight: 800 !important;
+  color: #2D211C !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 3px !important;
+}
+
+.billing-auth-form-subtitle {
+  font-size: 0.84rem !important;
+  color: #7D6E66 !important;
+  margin-bottom: clamp(14px, 2.2vh, 20px) !important;
+}
+
+.billing-auth-input-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2D211C;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.billing-auth-input {
+  background: #ffffff !important;
+  border-radius: 9px !important;
+}
+
+.billing-auth-input .MuiOutlinedInput-root {
+  border-radius: 9px !important;
+  background: #ffffff !important;
+  font-size: 0.88rem !important;
+}
+
+.billing-auth-input .MuiOutlinedInput-input {
+  padding: 9.5px 12px !important;
+}
+
+.billing-auth-input .MuiOutlinedInput-notchedOutline {
+  border-color: #E7D8CB !important;
+}
+
+.billing-auth-input:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #9A4F2F !important;
+}
+
+.billing-auth-input.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #9A4F2F !important;
+  border-width: 2px !important;
+}
+
+.billing-auth-options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  margin-bottom: clamp(12px, 1.8vh, 18px);
+}
+
+.billing-auth-remember-label {
+  font-size: 0.8rem !important;
+  color: #574840 !important;
+  font-weight: 500 !important;
+}
+
+.billing-auth-forgot-link {
+  color: #9A4F2F !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.billing-auth-forgot-link:hover {
+  text-decoration: none !important;
+  color: #74371F !important;
+}
+
+.billing-auth-submit-btn {
+  background: #9A4F2F !important;
+  color: #ffffff !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  padding: 11px !important;
+  border-radius: 10px !important;
+  text-transform: none !important;
+  box-shadow: 0 4px 14px rgba(154, 79, 47, 0.28) !important;
+  transition: all 0.2s ease !important;
+}
+
+.billing-auth-submit-btn:hover {
+  background: #74371F !important;
+  box-shadow: 0 6px 18px rgba(116, 55, 31, 0.35) !important;
+  transform: translateY(-1px);
+}
+
+.billing-auth-submit-btn.Mui-disabled,
+.billing-auth-submit-btn.Mui-disabled:hover {
+  background: #d8c9c0 !important;
+  color: #7D6E66 !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.billing-auth-password-match {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.billing-auth-password-match.is-match {
+  color: #2e7d32;
+}
+
+.billing-auth-password-match.is-mismatch {
+  color: #b44336;
+}
+
+.billing-auth-footer-text {
+  text-align: center;
+  margin-top: clamp(12px, 1.8vh, 18px);
+  font-size: 0.82rem;
+  color: #7D6E66;
+}
+
+.billing-auth-create-link {
+  color: #9A4F2F;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.billing-auth-create-link:hover {
+  text-decoration: none;
+  color: #74371F;
+}
+
+.billing-auth-route-button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+
+/* --- Register / Create Account Specific Elements --- */
+.billing-auth-step-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #16a34a;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.billing-auth-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.billing-auth-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.billing-auth-feature-check {
+  color: #84cc16;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.billing-auth-hero-copyright {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 500;
+}
+
+.billing-auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #2D211C;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-decoration: none;
+  margin-bottom: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.billing-auth-back-link:hover {
+  color: #9A4F2F;
+}
+
+.billing-auth-pwd-hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: #7D6E66;
+  margin-top: 3px;
+  margin-bottom: 2px;
+}
+
+.billing-auth-password-checks {
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* --- Inline OTP and Verification Styles --- */
+.otp-input-group {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin: 14px 0 16px;
+}
+
+.otp-digit-input {
+  width: 44px;
+  height: 48px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: monospace;
+  color: #2D211C;
+  background: #ffffff;
+  border: 1.5px solid #E7D8CB;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.otp-digit-input:focus {
+  border-color: #9A4F2F;
+  box-shadow: 0 0 0 3px rgba(154, 79, 47, 0.15);
+  background: #ffffff;
+}
+
+.otp-digit-input:disabled {
+  background: #f8f6f3;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.otp-timer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: #7D6E66;
+  margin-top: 2px;
+  margin-bottom: 18px;
+}
+
+.otp-resend-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #9A4F2F;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.otp-resend-btn:hover:not(:disabled) {
+  text-decoration: none;
+  color: #74371F;
+}
+
+.otp-resend-btn:disabled {
+  color: #b5a59c;
+  cursor: not-allowed;
+}
+
+.billing-auth-terms-label {
+  font-size: 0.76rem !important;
+  color: #574840 !important;
+}
+
+.billing-auth-terms-link {
+  color: #9A4F2F;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.billing-auth-terms-link:hover {
+  text-decoration: none;
+  color: #74371F;
+}
+
+.billing-auth-card.register-card {
+  max-width: 440px;
+  padding: clamp(20px, 2.8vh, 28px) clamp(24px, 2.8vw, 32px);
+}
+
+/* Keep the complete registration form usable within short laptop viewports. */
+.billing-auth-form-side.register-form-side {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 14px 28px;
+  overflow-y: auto;
+}
+.billing-auth-card.register-card {
+  width: min(100%, 520px);
+  flex-shrink: 0;
+  margin-block: auto;
+  max-width: 520px;
+  max-height: none;
+  padding: clamp(14px, 2vh, 20px) clamp(22px, 2.5vw, 30px);
+}
+.register-card .billing-auth-back-link { margin-bottom: 7px; }
+.register-card .billing-auth-form-title { margin-bottom: 1px !important; }
+.register-card .billing-auth-form-subtitle { margin-bottom: clamp(8px, 1.2vh, 12px) !important; }
+.register-card .billing-auth-input-label { margin-bottom: 3px; }
+.register-card .billing-auth-input .MuiOutlinedInput-root { min-height: 46px; }
+.register-card .billing-auth-pwd-hint { margin-top: 2px; margin-bottom: 0; }
+.register-card .billing-auth-password-checks { line-height: 1.25; }
+.register-card .billing-auth-submit-btn { padding: 9px !important; }
+.register-card .billing-auth-footer-text { margin-top: 8px !important; }
+@media (max-height: 720px) and (min-width: 961px) {
+  .billing-auth-form-side.register-form-side { padding-top: 10px; padding-bottom: 10px; }
+  .billing-auth-card.register-card { padding-top: 10px; padding-bottom: 10px; }
+  .register-card .billing-auth-input .MuiOutlinedInput-root { min-height: 43px; }
+}
+
+/* --- Responsive Adaptations for smaller screens / tablets --- */
+@media (max-width: 960px) {
+  .billing-auth-login-page {
+    position: relative;
+    height: auto;
+    max-height: none;
+    overflow-y: auto;
+    flex-direction: column;
+  }
+  .billing-auth-hero-side {
+    height: auto;
+    max-height: none;
+    padding: 36px 24px;
+  }
+  .billing-auth-form-side {
+    height: auto;
+    max-height: none;
+    padding: 36px 20px;
+  }
+  .billing-auth-inv-card {
+    display: none;
+  }
+}
+
+/* Keep registration navigation above the card in the same responsive column. */
+.register-form-stack { width: min(100%, 520px); margin-block: auto; flex-shrink: 0; }
+.register-form-stack .register-card { width: 100%; margin-block: 0; }
+.register-form-stack .register-back-link {
+  display: inline-flex; align-items: center; padding: 10px 16px;
+  margin: 0 0 12px; border: 1px solid #E7D8CB; border-radius: 10px;
+  background: #F5ECE3; color: #74371F; font-weight: 700;
+}
+.register-form-stack .register-back-link:hover { background: #E7D8CB; }
+.register-form-stack .register-back-link:focus-visible { outline: 2px solid #9A4F2F; outline-offset: 3px; }
+
+.login-form-stack { width: 100%; max-width: 400px; min-width: 0; margin-block: auto; }
+.billing-auth-form-side:has(.login-form-stack) { overflow-y: auto; }
+.billing-auth-logo-badge { width: 36px; height: 36px; border: 0; background: transparent; }
+.recovery-back-link {
+  display: inline-flex; padding: 10px 16px; margin: 0 0 12px;
+  border: 1px solid #E7D8CB; border-radius: 10px;
+  background: #F5ECE3; color: #74371F; font-weight: 700;
+}
+.recovery-back-link:hover { background: #E7D8CB; }
+.recovery-back-link:focus-visible { outline: 2px solid #9A4F2F; outline-offset: 3px; }
+.register-back-link, .billing-auth-route-button { text-decoration: none; }
+
+/* Login owns visibility; suppress the browser's independent reveal button. */
+#password::-ms-reveal, #password::-ms-clear { display: none; }
+.billing-auth-input .MuiOutlinedInput-root.Mui-focused { box-shadow: 0 0 0 3px #cba57b26; }
+.billing-auth-input .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: #96704e !important; }
+.billing-auth-input .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline { border-color: #b44336 !important; }
+.billing-password-toggle.MuiIconButton-root:hover { background: #eee2d5; color: #715238; }
+.billing-password-toggle.MuiIconButton-root:focus-visible, .billing-auth-submit-btn:focus-visible { outline: 2px solid #96704e; outline-offset: 3px; }
+
+/* Login card header follows the reference alignment while retaining IBMS colors. */
+.billing-login-card .billing-login-lock-badge { width: 56px; height: 56px; margin: 0 auto 14px; border: 1px solid #cba57b; border-radius: 50%; background: #f9f2e9; color: #795137; }
+.billing-login-lock-badge svg { font-size: 30px; }
+.billing-login-card .billing-auth-form-title, .billing-login-card .billing-auth-form-subtitle { text-align: center; }
+.billing-login-card .billing-auth-required { color: #b44336; }
+.billing-login-card .billing-auth-field-warning, .billing-login-card .MuiFormHelperText-root.Mui-error { color: #b44336; }
+.billing-login-card .billing-auth-remember-control { padding: 2px 4px; }
+.billing-login-card .billing-auth-remember-control .MuiCheckbox-root:hover { background: #e8d6c1; color: #795137; }
+.billing-login-card .billing-auth-remember-control .MuiCheckbox-root.Mui-focusVisible { outline: 2px solid #96704e; outline-offset: 2px; }
+
+/* Keep browser-autofilled fields white on Login, Create Account and Forgot Password.
+   Paint the input only, preserving the surrounding focus ring and error border. */
+.billing-auth-login-page .billing-auth-input input:is(:-webkit-autofill, :autofill),
+.auth-neutral-input input:is(:-webkit-autofill, :autofill) {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #2d211c !important;
+  color: #2d211c !important;
+  caret-color: #795137;
+}
+
+/* Shared auth field geometry and secondary navigation. */
+.billing-auth-login-page .billing-auth-input .MuiOutlinedInput-root, .billing-forgot-page .billing-auth-input .MuiOutlinedInput-root { min-height: 44px; border-radius: 9px !important; }
+.billing-auth-login-page .billing-auth-required, .billing-forgot-page .billing-auth-required { color: #b44336; }
+.billing-auth-input input:is(#password, #confirmPassword)::-ms-reveal, .billing-auth-input input:is(#password, #confirmPassword)::-ms-clear { display: none; }
+.billing-auth-create-link:focus-visible, .billing-auth-recovery-nav a:focus-visible { outline: 2px solid #96704e; outline-offset: 3px; border-radius: 3px; }
+.billing-auth-recovery-nav { display: flex; justify-content: flex-end; }
+.billing-auth-recovery-nav a { color: #795137; font-size: 13px; font-weight: 600; text-decoration: none; }
+.billing-auth-recovery-nav a:hover { color: #513420; text-decoration: none; }
+.billing-recovery-card > .billing-auth-card-badge, .billing-recovery-heading .billing-auth-card-badge { margin-inline: auto; }
+.billing-recovery-card > .billing-auth-form-title, .billing-recovery-card > .billing-auth-form-subtitle, .billing-recovery-heading, .billing-forgot-page .card-mode-desc { text-align: center; }
+.billing-forgot-page .glass-card-header { justify-content: flex-end; }
+.billing-auth-legal-documents { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 12px; }
+.billing-auth-legal-documents button { border: 0; padding: 2px; background: transparent; color: #806b5b; font: inherit; text-decoration: none; cursor: default; }
+.billing-auth-legal-note { margin: 4px 0 0; font-size: 12px; color: #806b5b; text-align: center; }
+.billing-auth-consent-error { margin: 4px 0 0; color: #b44336; font-size: 12px; }
+.register-card .billing-auth-consent .MuiCheckbox-root { color: #a8886b; }
+.register-card .billing-auth-consent .MuiCheckbox-root.Mui-checked { color: #795137; }
+.register-card .billing-auth-consent .MuiCheckbox-root:hover { background: #f1e5d7; }
+.register-card .billing-auth-consent .MuiCheckbox-root.Mui-focusVisible { outline: 2px solid #96704e; outline-offset: 2px; }
+
+.billing-auth-login-page .billing-auth-input .MuiFormHelperText-root.Mui-error, .billing-forgot-page .billing-auth-input .MuiFormHelperText-root.Mui-error { color: #b44336; font-size: 12px; line-height: 1.4; }
+
+.billing-login-card .billing-auth-remember-control:hover .MuiCheckbox-root { background: #e8d6c1; color: #795137; }
+.register-card > .billing-auth-form-title, .register-card > .billing-auth-form-subtitle { text-align: center; }
+.register-card .billing-auth-password-checks { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; width: max-content; max-width: 100%; box-sizing: border-box; list-style: none; padding: 3px 0 0; margin: 0; font-size: 11px; line-height: 16px; }
+.register-card .billing-auth-password-checks li { display: flex; align-items: center; gap: 3px; min-height: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; white-space: nowrap; color: #806b5b; }
+.register-card .billing-auth-password-checks svg { display: block; font-size: 11px; flex-shrink: 0; }
+.register-card .billing-auth-password-checks .is-met, .register-card .billing-auth-valid-icon { color: #32734b; }
+.register-card .billing-auth-input.is-valid .MuiOutlinedInput-notchedOutline { border-color: #32734b !important; }
+.billing-auth-legal-documents a { color: #795137; padding: 2px; text-decoration: none; }
+.billing-auth-legal-documents a:hover { color: #513420; }
+.billing-auth-legal-documents a:focus-visible { outline: 2px solid #96704e; outline-offset: 2px; }
+.billing-otp-card > .billing-auth-card-badge { margin-inline: auto; }
+.billing-otp-card > .billing-auth-form-title, .billing-otp-card > .billing-auth-form-subtitle, .billing-otp-page .card-mode-desc { text-align: center; }
+.billing-auth-recovery-nav .MuiButton-root { padding: 4px 0; color: #795137; font: inherit; font-size: 13px; font-weight: 600; text-transform: none; }
+.billing-auth-recovery-nav .MuiButton-root:hover { background: #f6eee4; }
+
+@media (max-width: 960px) {
+  .billing-auth-login-page { width: 100%; }
+  .billing-auth-hero-top { flex-wrap: wrap; justify-content: flex-start; gap: 10px; }
+  .billing-auth-secure-tag { flex-basis: 100%; font-size: 10px; }
+  .billing-auth-hero-content { margin-top: 20px; }
+}
+
+.billing-auth-brand-text { max-width: 300px; white-space: normal; line-height: 1.3; }
+.billing-auth-brand-wrap, .billing-auth-card-brand { min-width: 0; }
+.billing-auth-card-brand > span { max-width: 180px; white-space: normal; line-height: 1.3; font-size: .62rem; }
+.login-brand-header > div { min-width: 0; }
+.login-brand-header .login-brand-text { max-width: 300px; white-space: normal; font-size: 1rem !important; line-height: 1.3 !important; }
+
+/* The standalone recovery route uses the same readable card sizing as sign-in. */
+.billing-forgot-page { position: relative; min-height: 100dvh; background: #FDFAF6; }
+.billing-forgot-page .login-page-wrapper { position: relative; z-index: 1; display: flex; align-items: center; min-height: 100dvh; padding: 32px 16px; }
+.billing-forgot-page .login-page-wrapper > .MuiContainer-root { width: 100%; padding: 0; }
+.billing-forgot-page .login-hoverboard-card { width: 100%; max-width: 440px; margin-inline: auto; padding: 28px; }
+.billing-forgot-page .glass-card-header { display: flex; margin-bottom: 16px; }
+.billing-forgot-page .card-mode-desc { margin: 0 0 24px; color: #7D6E66; line-height: 1.6; }
+.billing-forgot-page .auth-footer-notice { margin-top: 24px; text-align: center; }
+@media (max-width: 480px) {
+  .billing-forgot-page .login-hoverboard-card { padding: 24px 20px; }
+}
+.billing-forgot-page > .auth-bg-system { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.billing-forgot-page .auth-bg-waves { width: 100%; height: 100%; }
+
+/* Inline registration email OTP verification */
+.billing-auth-email-verify-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.billing-auth-email-verify-row > .MuiTextField-root {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.billing-auth-otp-trigger.MuiButton-root {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border-color: #d6c3b0;
+  background: #fdf8f2;
+  color: #795137;
+  font-weight: 600;
+  font-size: 12.5px;
+  text-transform: none;
+  white-space: nowrap;
+}
+.billing-auth-otp-trigger.MuiButton-root:hover {
+  border-color: #9a4f2f;
+  background: #f6ebe0;
+}
+.billing-auth-otp-trigger.is-verified.MuiButton-root {
+  border-color: #32734b;
+  background: #eef8f1;
+  color: #26603d;
+}
+.billing-auth-otp-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e4d4c3;
+  border-radius: 10px;
+  background: #fbf6f0;
+}
+.billing-auth-otp-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #574840;
+}
+.billing-auth-otp-timer {
+  color: #806b5b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.billing-auth-otp-box-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.billing-auth-otp-box-controls .otp-input-group {
+  margin: 0;
+  gap: 6px;
+}
+.billing-auth-otp-box-controls .otp-digit-input {
+  width: 36px;
+  height: 38px;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+.billing-auth-otp-verify-btn.MuiButton-root {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #35231C;
+  color: #FFFDF9;
+  font-weight: 600;
+  font-size: 12.5px;
+  text-transform: none;
+}
+.billing-auth-otp-verify-btn.MuiButton-root:hover {
+  background: #4f3429;
+}
+.billing-auth-otp-error {
+  margin: 5px 0 0;
+  color: #b44336;
+  font-size: 12px;
+}
+.billing-auth-otp-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 5px 0 0;
+  color: #26603d;
+  font-size: 12px;
+  font-weight: 600;
+}
+.billing-auth-otp-hint {
+  margin: 2px 0 0;
+  color: #795137;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+.billing-auth-pending-approval-box {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+@media (max-width: 480px) {
+  .billing-auth-email-verify-row {
+    flex-direction: column;
+  }
+  .billing-auth-otp-trigger.MuiButton-root {
+    width: 100%;
+    min-height: 40px;
+  }
+}

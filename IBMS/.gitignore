@@ -1,0 +1,42 @@
+# .NET
+**/bin/
+**/obj/
+[Bb]in/
+[Oo]bj/
+.vite/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Node
+node_modules/
+
+# Frontend build output
+/Frontend/billing-react/dist/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Executables & Binaries
+*.exe
+*.dll
+
+# Environment / local secrets
+.env
+.env.*
+!.env.example
+.vscode
+
+# Local application settings
+appsettings.Local.json
+
+# Local scripts and archives
+*.zip
+*.bat
+

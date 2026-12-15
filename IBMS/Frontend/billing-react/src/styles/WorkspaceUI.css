@@ -1,0 +1,506 @@
+/* Invoice's actual type scale and table structure, scoped to workspace UI. */
+.app-layout {
+  --ui-title: clamp(22px, 1.85vw, 27px);
+  --ui-section: 16.5px;
+  --ui-body: 13.5px;
+  --ui-secondary: 12.5px;
+  --ui-table: 12.5px;
+  --ui-table-heading: 11px;
+  --ui-kpi: clamp(14px, 0.92vw, 16px);
+  --ui-heading-weight: 700;
+  --ui-table-header-bg: #f5efe8;
+  --ui-row-border: #f0e6dc;
+}
+.app-layout :is(
+  .invoice-eyebrow, .payment-eyebrow, .product-eyebrow, .customer-eyebrow,
+  .cn-eyebrow, .quote-eyebrow, .premium-eyebrow, .settings-eyebrow,
+  .notification-eyebrow, .audit-eyebrow, .template-eyebrow,
+  .background-jobs-eyebrow, .ura-eyebrow, .tax-eyebrow, .integrations-eyebrow
+) {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.app-layout :is(.invoice-heading, .payments-heading, .product-heading, .customers-heading, .customer-heading, .cn-page-heading, .cn-heading, .cn-document-title, .quotation-header, .quotation-list-header, .premium-title, .settings-hero, .settings-module-header, .notification-heading, .audit-heading, .template-heading, .background-jobs-heading, .ura-page-header, .tax-heading, .integrations-heading) h1 {
+  font-size: var(--ui-title);
+  font-weight: var(--ui-heading-weight);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.app-layout :is(.invoice-heading, .payments-heading, .product-heading, .customers-heading, .customer-heading, .cn-page-heading, .cn-heading, .cn-document-title, .quotation-header, .quotation-list-header, .premium-title, .settings-hero, .settings-module-header, .notification-heading, .audit-heading, .template-heading, .background-jobs-heading, .ura-page-header, .tax-heading, .integrations-heading) p:not([class$="eyebrow"]) { font-size: var(--ui-body); line-height: 1.5; }
+.app-layout :is(.premium-panel, .premium-actions, .payment-panel, .payment-card-heading, .product-panel-heading, .customer-panel-heading, .settings-panel-heading, .cn-panel-heading, .cn-list-heading, .cn-detail-card-heading, .background-job-card, .background-job-card-heading, .export-job-create, .export-job-list, .quote-card, .quote-summary, .quote-section-heading, .invoice-panel, .invoice-table-heading, .invoice-list-heading-title, .audit-section-heading, .audit-results-heading, .ura-section-copy, .tax-section-heading, .tax-detail-heading, .template-section-title, .integrations-panel-heading) h2,
+.app-layout .quote-overview h3 {
+  font-size: var(--ui-section);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+.app-layout :is(.premium-filters, .premium-title) :is(label, .premium-filter-field, input, select, button),
+.app-layout .premium-filters .premium-select-trigger { font-size: var(--ui-secondary); }
+.app-layout .premium-stat span { font-size: 11px; font-weight: 650; }
+.app-layout .premium-stat > strong { font-size: var(--ui-kpi); font-weight: var(--ui-heading-weight); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.app-layout .premium-stat > small,
+.app-layout .premium-empty,
+.app-layout .premium-notice { font-size: var(--ui-secondary); }
+.app-layout .premium-records td small { font-size: 11px; line-height: 1.3; }
+.app-layout .premium-actions strong { font-size: var(--ui-body); }
+.app-layout :is(.premium-chart-data, .premium-aging-legend, .premium-ring-label, .premium-legend, .premium-chart-legend) { font-size: 12px; }
+.app-layout .premium-aging-legend :is(strong, small) { font-size: 12px; }
+.app-layout .premium-ring-value small { font-size: 12px; }
+.app-layout .premium-stat-link { text-decoration: none; color: inherit; cursor: pointer; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.app-layout .premium-stat-link:hover, .app-layout .premium-actions a:hover { transform: translateY(-2px); border-color: #ba9774; box-shadow: 0 7px 16px #67483218; }
+.app-layout .premium-stat-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* Attach once at the existing outer table card; keep inner scroll areas intact. */
+.app-layout .ibms-table-frame {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  overflow: auto;
+}
+
+.app-layout .ibms-table-frame :is(table, .ant-table) { font-family: inherit; font-size: var(--ui-table); }
+.app-layout .ibms-table-frame table { width: 100%; border-collapse: collapse; }
+.app-layout .ibms-table-frame :is(th, td) { border-left: 0; border-right: 0; vertical-align: middle; }
+.app-layout .ibms-table-frame table > thead > tr > th,
+.app-layout .ibms-table-frame table > thead > tr > .MuiTableCell-head {
+  background: var(--ui-table-header-bg);
+  color: #421a05;
+  border-top: 0;
+  border-bottom: 1.5px solid var(--border);
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.app-layout .ibms-table-frame th:not([align="right"]):not([align="center"]):not(.MuiTableCell-alignRight):not(.MuiTableCell-alignCenter):not(.numeric) { text-align: left; }
+.app-layout .ibms-table-frame :is(th, td):is([align="center"], .MuiTableCell-alignCenter) { text-align: center; }
+.app-layout .ibms-table-frame :is(th, td):is([align="right"], .MuiTableCell-alignRight, .numeric) { text-align: right; }
+.app-layout .ibms-table-frame table > tbody > tr > td,
+.app-layout .ibms-table-frame table > tbody > tr > .MuiTableCell-body {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--ui-row-border);
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+.app-layout .ibms-table-frame table > tbody > tr > :is(td, .MuiTableCell-body) :is(strong, a, button:not(.MuiButton-root):not(.MuiIconButton-root):not(.ibms-row-actions-trigger)) {
+  font-size: inherit;
+}
+.app-layout .ibms-table-frame table > tbody > tr > :is(td, .MuiTableCell-body) small {
+  font-size: 11px;
+  line-height: 1.3;
+}
+.app-layout .ibms-table-frame :is(.premium-status, .quote-status, .cn-status, .cn-type-pill, .invoice-status, .customer-status-badge, .product-status, .payment-status, .tax-status-badge) {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.app-layout .ibms-table-frame :is(.premium-status, .payment-status, .invoice-status) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.app-layout .ibms-table-frame .MuiButton-root {
+  min-height: 24px;
+  height: 24px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  line-height: 1.2;
+  border-radius: 6px;
+}
+.app-layout .ibms-table-frame .ibms-row-actions-trigger {
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 2px;
+  border-radius: 6px;
+}
+.app-layout .ibms-table-frame .ibms-row-actions-trigger svg {
+  font-size: 17px;
+}
+.app-layout .ibms-table-frame tbody tr:hover > td,
+.app-layout .ibms-table-frame table tbody tr.MuiTableRow-hover:hover > .MuiTableCell-body { background: #faf3ea; }
+.app-layout .ibms-table-frame > table > tbody > tr:last-child > td { border-bottom: 0; }
+.app-layout .ibms-table-frame :is(.MuiTableCell-alignRight, .numeric) { font-variant-numeric: tabular-nums; }
+/* Ant's decorative vertical header dividers are not part of the Invoice style. */
+.app-layout .ibms-table-frame .ant-table-thead > tr > th::before { display: none; }
+@media (max-width: 600px) {
+  .app-layout { --ui-title: 22px; --ui-kpi: clamp(13.5px, 3.2vw, 15.5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-layout .premium-stat-link { transition: none; }
+}
+
+.app-layout .premium-records .premium-status { font-size: 11px; }
+
+.app-layout main:is(.invoice-page, .payments-page, .product-page, .customers-page, .customer-page, .cn-page, .quotation-page, .settings-page, .notification-page, .premium-main, .background-jobs-page, .audit-page) { font-size: var(--ui-body); }
+
+.app-layout .premium-eyebrow { font-size: 11px; font-weight: 750; }
+.app-layout .premium-tag { font-size: 12px; }
+.app-layout .premium-chart-data .ibms-table-frame { padding: 0; margin-top: 8px; }
+.app-layout .premium-panel header :is(p, a) { font-size: var(--ui-secondary); line-height: 1.5; }
+.app-layout .premium-ring-label small,
+.app-layout .premium-current-share small { font-size: 12px; }
+.app-layout .premium-current-share { font-size: var(--ui-secondary); }
+.app-layout .premium-dashboard .premium-ring-visual .premium-ring-value strong { font-size: 22px; }
+
+/* Boundaries attach to the scroll container, enclosing the actual rows. */
+.app-layout .ibms-table-frame { border-color: var(--border, #e4d8c8); background: var(--surface, #fffdf9); }
+/* Separate catalog table edges from the surrounding filter/pagination card. */
+.app-layout :is(.customer-table, .product-table, .cust-table-wrap).ibms-table-frame {
+  width: calc(100% - 32px);
+  max-width: calc(100% - 32px);
+  margin: 0 16px 16px;
+  border: 1px solid var(--border, #d5c6b5);
+  overflow-x: auto;
+}
+.app-layout :is(.customer-table, .product-table, .payment-list-table).ibms-table-frame .MuiTableCell-head {
+  border-top: 0;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.app-layout :is(.customer-table, .product-table, .payment-list-table).ibms-table-frame .MuiTableCell-body {
+  padding: 5px 8px;
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+.app-layout :is(.customer-table, .product-table, .payment-list-table).ibms-table-frame .MuiTableRow-root {
+  height: 32px;
+  min-height: 32px;
+}
+.app-layout .ibms-table-frame .ant-table-container { overflow: hidden; border-radius: 13px; }
+.app-layout .premium-records .ibms-table-frame { margin: 8px 16px 16px; padding: 0; max-width: calc(100% - 32px); }
+.app-layout .premium-records :is(th, td):nth-child(3) { text-align: left; white-space: nowrap; }
+.app-layout .premium-records td small { max-width: none; white-space: normal; min-width: 140px; overflow: visible; text-overflow: clip; }
+.app-layout .premium-records th:first-child, .app-layout .premium-records th:last-child { border-radius: 0; }
+
+/* Keep range controls aligned with each module's existing filter bar. */
+.app-layout .audit-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(250px, 1fr); align-items: start; }
+@media (max-width: 1200px) { .app-layout .audit-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .app-layout .audit-filter-grid { grid-template-columns: 1fr; } .app-layout .date-range-filter { max-width: 100%; white-space: nowrap; height: 40px; } }
+
+@media (prefers-reduced-motion: reduce) { .app-layout .premium-stat-link:hover, .app-layout .premium-actions a:hover { transform: none; } }
+@media (max-width: 440px) { .app-layout .premium-kpis { grid-template-columns: 1fr; } }
+
+/* Shared secondary navigation for form pages. */
+.workspace-back-button.ant-btn { min-height: 40px; padding: 0 14px; border: 1px solid #baa18b; border-radius: 8px; background: #fffdf9; color: #65442e; font-family: inherit; font-size: 13px; font-weight: 600; box-shadow: none; }
+.workspace-back-button.ant-btn:not(:disabled):hover { color: #513420; border-color: #96704e; background: #f6eee4; }
+.workspace-back-button.ant-btn:focus-visible { outline: 2px solid #96704e; outline-offset: 3px; }
+.workspace-back-button.ant-btn:disabled { opacity: .55; }
+
+/* Bordered tables for credit notes, exports, audit, integrations and webhooks. */
+@media screen {
+  .app-layout :is(
+    .cn-page .ibms-table-frame,
+    .audit-page .ibms-table-frame,
+    .export-job-list .background-jobs-table-scroll,
+    .integrations-page .integrations-table-scroll
+  ) {
+    box-sizing: border-box;
+    min-width: 0;
+    border: 1px solid var(--border, #d5c6b5);
+    border-radius: 12px;
+    background: var(--surface, #fffdf9);
+    overflow: auto;
+  }
+
+  .app-layout :is(.cn-page .cn-table-wrap, .integrations-page .integrations-table-scroll) {
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+    margin: 0 16px 16px;
+  }
+
+  .app-layout :is(
+    .cn-page .ibms-table-frame,
+    .audit-page .ibms-table-frame,
+    .export-job-list .background-jobs-table-scroll,
+    .integrations-page .integrations-table-scroll
+  ) > table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border, #d5c6b5);
+  }
+
+  .app-layout :is(
+    .cn-page .ibms-table-frame,
+    .audit-page .ibms-table-frame,
+    .export-job-list .background-jobs-table-scroll,
+    .integrations-page .integrations-table-scroll
+  ) > table > tbody:last-child > tr:last-child > td {
+    border-bottom: 0;
+  }
+}
+
+/* The same compact cappuccino scrollbars on every workspace table.
+   Bound actual table viewports, not cards that also contain pagination. */
+@media screen {
+  .app-layout :is(
+    .ibms-table-frame,
+    .MuiTableContainer-root,
+    .invoice-table-scroll,
+    .integrations-table-scroll,
+    .background-jobs-table-scroll,
+    .ura-table-wrap,
+    .ant-table-content,
+    .ant-table-body
+  ):has(> table):not(.invoice-document *) {
+    max-height: min(56vh, 560px);
+    max-width: 100%;
+    overflow: auto;
+    scrollbar-gutter: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #9a7757 #f1e7dc;
+  }
+
+  .app-layout :is(
+    .ibms-table-frame, .MuiTableContainer-root, .invoice-table-scroll,
+    .integrations-table-scroll, .background-jobs-table-scroll, .ura-table-wrap,
+    .ant-table-content, .ant-table-body
+  ):has(> table):not(.invoice-document *)::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .app-layout :is(
+    .ibms-table-frame, .MuiTableContainer-root, .invoice-table-scroll,
+    .integrations-table-scroll, .background-jobs-table-scroll, .ura-table-wrap,
+    .ant-table-content, .ant-table-body
+  ):has(> table):not(.invoice-document *)::-webkit-scrollbar-track {
+    background: #f1e7dc;
+    border-radius: 8px;
+  }
+  .app-layout :is(
+    .ibms-table-frame, .MuiTableContainer-root, .invoice-table-scroll,
+    .integrations-table-scroll, .background-jobs-table-scroll, .ura-table-wrap,
+    .ant-table-content, .ant-table-body
+  ):has(> table):not(.invoice-document *)::-webkit-scrollbar-thumb {
+    background: #9a7757;
+    border: 1px solid #f1e7dc;
+    border-radius: 8px;
+  }
+  .app-layout :is(
+    .ibms-table-frame, .MuiTableContainer-root, .invoice-table-scroll,
+    .integrations-table-scroll, .background-jobs-table-scroll, .ura-table-wrap,
+    .ant-table-content, .ant-table-body
+  ):has(> table):not(.invoice-document *)::-webkit-scrollbar-thumb:hover {
+    background-color: #795334;
+  }
+}
+
+/* Ant sets overflow-y:hidden inline when only horizontal scroll is configured. */
+@media screen {
+  .app-layout :is(.ant-table-content, .ant-table-body):has(> table) {
+    overflow-y: auto !important;
+  }
+}
+
+/* Keep the column headings above the row-only vertical scroll track. */
+@media screen {
+  .app-layout [data-table-scroll-header] > table > thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--ui-table-header-bg, #f5eee6);
+  }
+  .app-layout [data-table-scroll-header] > table > thead > tr > th {
+    background: var(--ui-table-header-bg, #f5eee6);
+  }
+  @supports selector(::-webkit-scrollbar) {
+    /* Standard scrollbar-width overrides WebKit's track margins in Chromium. */
+    .app-layout .app-layout-content [data-table-scroll-header]:has(> table) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+      /* Paint the header under the scrollbar lane on the rounded frame itself.
+         Native scrollbar backgrounds do not follow the frame's corner radius. */
+      background-image: linear-gradient(to bottom,
+        var(--ui-table-header-bg, #f5eee6) 0 var(--table-scroll-header-height, 0px),
+        var(--surface, #fffdf9) var(--table-scroll-header-height, 0px) 100%);
+      background-clip: padding-box;
+    }
+    /* Leave the rounded border visible above and beside the row-only track. */
+    .app-layout [data-table-scroll-header]::-webkit-scrollbar:vertical {
+      background: transparent;
+    }
+    .app-layout [data-table-scroll-header]::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    .app-layout [data-table-scroll-header]::-webkit-scrollbar-track:vertical {
+      margin-top: var(--table-scroll-header-height, 0px);
+      margin-bottom: 2px;
+    }
+    .app-layout [data-table-scroll-header]::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+  }
+}
+
+/* Let desktop lists use the available card width before adding a scroll bar. */
+@media screen {
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table {
+    width: 100%;
+    min-width: 1080px;
+    table-layout: fixed;
+  }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table th {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 5px 8px;
+    font-size: 11px;
+    letter-spacing: .02em;
+    overflow-wrap: normal;
+  }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table td {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow-wrap: anywhere;
+  }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table th:nth-child(1) { width: 16%; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table th:nth-child(2) { width: 10%; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table th:nth-child(3) { width: 16%; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table th:nth-child(4) { width: 14%; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table th:nth-child(5) { width: 15%; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table th:nth-child(6) { width: 12%; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table th:nth-child(7) { width: 11%; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table th:nth-child(8) { width: 6%; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] > table td:nth-child(5) { white-space: normal; overflow-wrap: anywhere; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] :is(th, td):last-child { text-align: center; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] .MuiTableSortLabel-root { max-width: 100%; white-space: normal; }
+  .app-layout .payments-page .payment-list-table[data-table-scroll-header] .MuiTableSortLabel-icon { font-size: 16px; margin-inline: 2px; }
+
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table {
+    width: 100%;
+    min-width: 1200px;
+    table-layout: fixed;
+  }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 5px 8px;
+    font-size: 11px;
+    letter-spacing: .02em;
+    overflow-wrap: normal;
+  }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table td {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  .app-layout .product-list-page .product-table > table thead :is(th, .MuiTableSortLabel-root) {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(1) { width: 12%; min-width: 130px; white-space: nowrap; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(2) { width: 15%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(3) { width: 7%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(4) { width: 11%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(5) { width: 6%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(6) { width: 10%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(7) { width: 8%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(8) { width: 8%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(9) { width: 10%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(10) { width: 7%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] > table th:nth-child(11) { width: 6%; }
+  .app-layout .product-list-page .product-table[data-table-scroll-header] .MuiTableSortLabel-root { max-width: 100%; white-space: nowrap; flex-direction: row; }
+  .app-layout .customers-page .customer-table:not(.is-inactive-view) > table {
+    width: 100%;
+    min-width: 1360px;
+    table-layout: fixed;
+  }
+  .app-layout .customers-page .customer-table:not(.is-inactive-view) > table :is(th, td) {
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  /* Short headers keep whole words; a wider viewport scrolls rather than
+     squeezing Customer/Actions into broken letter fragments. */
+  .app-layout .customers-page .customer-table > table thead :is(th, .MuiTableSortLabel-root) {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  .app-layout .customers-page .customer-table > table thead th:last-child {
+    white-space: nowrap;
+  }
+  .app-layout .product-list-page .product-table .product-category {
+    max-width: 100%;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+/* Customer cards retain their fluid layout in narrow content areas. */
+@media screen {
+  @container customer-directory (max-width: 768px) {
+    .app-layout .customers-page .customer-panel .customer-table:not(.is-inactive-view) > table {
+      min-width: 0;
+    }
+  }
+}
+/* Long desktop lists scroll within the table; short lists keep their natural height.
+   Pagination stays outside the viewport and narrow screens retain page scrolling. */
+@media screen {
+  .app-layout .app-layout-content :is(
+    .invoice-table-scroll:has(> .invoice-list-table),
+    .payments-page .payment-list-table,
+    .product-list-page .product-table,
+    .customers-page .customer-table,
+    .quotation-page .quote-table-wrap:has(> .quote-list-table),
+    .cn-list-page .cn-table-wrap
+  ):has(> table) {
+    max-height: clamp(300px, 60vh, 600px);
+    height: auto;
+    overflow: auto;
+    overscroll-behavior-y: contain;
+  }
+}
+@media screen and (max-width: 767px) {
+  .app-layout .app-layout-content :is(
+    .invoice-table-scroll:has(> .invoice-list-table),
+    .payments-page .payment-list-table,
+    .product-list-page .product-table,
+    .customers-page .customer-table,
+    .quotation-page .quote-table-wrap:has(> .quote-list-table),
+    .cn-list-page .cn-table-wrap
+  ):has(> table) { max-height: none; overscroll-behavior-y: auto; }
+}
+
+/* Search feedback must remain visible inside compact filter bars. */
+.app-layout .ibms-search-field .MuiFormHelperText-root { display: block !important; white-space: normal; line-height: 1.45; }
+
+
+/* Keep secondary back navigation distinct from the workspace background. */
+.app-layout :is(button, a).workspace-back-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 40px; padding: 8px 14px; border: 1px solid #baa18b;
+  border-radius: 8px; background: #fffdf9; color: #65442e;
+  font-family: inherit; font-size: 13px; line-height: 1.5; font-weight: 600;
+  text-transform: none; text-decoration: none; box-shadow: 0 2px 5px #35231c0a;
+}
+.app-layout :is(button, a).workspace-back-button:not(:disabled):not(.Mui-disabled):hover {
+  background: #f6eee4; border-color: #96704e; color: #513420;
+}
+.app-layout .workspace-back-button:focus-visible { outline: 2px solid #96704e; outline-offset: 3px; }
+.app-layout .workspace-back-button:is(:disabled, .Mui-disabled) { opacity: .55; box-shadow: none; }
